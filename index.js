@@ -182,6 +182,33 @@ async function startBot() {
 
     if (!text) return;
 
+    // Priority match for pre-filled website inquiry message
+    if (
+      text.includes("found your website") &&
+      text.includes("inquiry")
+    ) {
+      const websiteInquiryReply = `━━━━━━━━━━━━━━━━━━
+*WELCOME FROM OUR WEBSITE!*
+*DIGI.LIMITED*
+_Build. Automate. Innovate._
+━━━━━━━━━━━━━━━━━━
+
+Thanks for visiting *DIGI.limited* and reaching out! We'd be glad to help with your inquiry.
+
+*To help us assist you faster, please reply with:*
+1. What you're looking for (website, WhatsApp bot, AI tool, app, or DIGI.Academy)
+2. A brief summary of your project or question
+3. Your preferred timeline
+
+Or reply *menu* to see our full options (*services*, *price*, *academy*, *team*, *contact*).
+
+_Standard delivery: 2–5 days via live preview links._`;
+
+      await sock.sendMessage(sender, { text: websiteInquiryReply });
+      console.log(`Replied to ${sender} [website inquiry]`);
+      return;
+    }
+
     const matchedKey = Object.keys(REPLIES).find(
       (key) => text === key || text.includes(key)
     );
